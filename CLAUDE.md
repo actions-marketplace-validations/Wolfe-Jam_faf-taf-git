@@ -1,38 +1,30 @@
 <!-- faf:start -->
-<!-- faf: faf-taf-git | TypeScript | cli | Platform-agnostic CLI + GitHub Action for TAF updates -->
+<!-- faf: taf-git | TypeScript | cli | A Test Receipt Printer for git. Every CI run prints a receipt to .taf: append-only, timestamped, kept in git. Proof over time. -->
 <!-- faf: claim=project.faf | family=FAF -->
 
-# CLAUDE.md — faf-taf-git
+# CLAUDE.md — taf-git
 
 ## What This Is
 
-Platform-agnostic CLI + GitHub Action for TAF updates
+A Test Receipt Printer for git. Every CI run prints a receipt to .taf: append-only, timestamped, kept in git. Proof over time.
 
 ## Stack
 
 - **Language:** TypeScript
-- **Runtime:** Node.js
-- **Build:** TypeScript Compiler
-- **Package Manager:** npm
-- **Api Type:** REST
-- **Hosting:** npm Registry
-- **Cicd:** GitHub Actions
-- **TargetUser:** developers
-- **CoreProblem:** understanding project
-- **MissionPurpose:** project documentation
-- **PackageManager:** npm/yarn/pnpm
-- **MainLanguage:** JavaScript/TypeScript
+- **Hosting:** npm registry + GitHub Actions Marketplace
+- **Build:** TypeScript (tsc)
+- **CI/CD:** GitHub Actions
 
 ## Context
 
-- **Who:** Development teams adopting test-receipt provenance — open-source maintainers proving honest test history, regulated industries (SOC 2 / ISO / HIPAA) needing append-only audit trails, supply-chain verifiers proving tests ran before artifacts shipped, AI-agent reviewers verifying agent code passes tests consistently, and FAF-ecosystem projects completing the CAR Framework (Claim → Audit → Receipt).
-- **What:** TAF file updates in CI/CD pipelines
-- **Why:** Improve development efficiency
-- **Where:** Any CI/CD platform (GitHub, GitLab, Bitbucket)
-- **When:** During CI/CD test runs
-- **How:** Test-driven development
+- **Who:** Maintainers and teams who want proof their tests kept passing on main, and the reviewers, auditors and AI agents who check it
+- **What:** A Test Receipt Printer for git. Every CI run prints a receipt to .taf: append-only, timestamped, kept in git. Proof over time.
+- **Why:** Test results vanish when CI logs expire. Receipts stay in git, so anyone can look back and check whether main was green before a release.
+- **Where:** https://github.com/Wolfe-Jam/taf-git
+- **When:** Stable and in daily use since October 2025; since November 2026 red runs get FAILED receipts from a separate receipt job.
+- **How:** The test job saves its output; a separate receipt job, the only one with write access, parses it (Jest, Vitest, Bun, WJTTC or JUnit XML), appends one receipt to .taf and pushes it to the taf-receipts branch from a temporary worktree, retrying when another run pushed first.
 
 ---
 
-*STATUS: BI-SYNC ACTIVE — 2026-06-17T12:16:31.736Z*
+*STATUS: SYNC ACTIVE — 2026-11-17T06:36:28.879Z*
 <!-- faf:end -->

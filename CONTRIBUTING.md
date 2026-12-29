@@ -1,4 +1,4 @@
-<!-- faf: faf-taf-git | TypeScript | cli | A Test Receipt Printer for git -->
+<!-- faf: taf-git | TypeScript | cli | A Test Receipt Printer for git -->
 <!-- faf: doc=contributing | canonical=project.faf | family=TAF -->
 
 # Contributing to FAF TAF Action
@@ -264,11 +264,13 @@ Releases follow semantic versioning:
 
 Release checklist:
 1. Update version in package.json
+   - Set the Action pin in `.github/workflows/receipt.yml` to the same version (`uses: Wolfe-Jam/taf-git@v<version>`). `npm test` fails when the two differ (`tests/receipt-workflow.test.ts`).
 2. Update RELEASE-NOTES.md
 3. Run full test suite
 4. Build and verify dist/
 5. Create git tag
 6. Push to GitHub
+   - This repo's CI runs the Action from the commit (`uses: ./`), so it does not wait on the tag. `receipt.yml` is not run by CI: its first real run is the first consumer after the release.
 7. Create GitHub release
 8. Announce in discussions
 

@@ -8,8 +8,12 @@ export interface TestResults {
     passed: number;
     failed: number;
     skipped?: number;
-    result: 'PASSED' | 'FAILED' | 'IMPROVED' | 'DEGRADED';
+    /** Names of the skipped tests, when the output names them (raw; normalised when written). */
+    skippedNames?: string[];
+    result: TestResult;
 }
+/** SKIPPED: tests were found, every one was skipped, so nothing passed or failed. */
+export type TestResult = 'PASSED' | 'FAILED' | 'IMPROVED' | 'DEGRADED' | 'SKIPPED';
 /**
  * Parse Jest output to extract test results
  *
@@ -35,4 +39,3 @@ export declare function parseJestOutput(output: string): TestResults | null;
  * With padding (CI):
  * "Tests:       9 skipped, 799 passed, 808 total"
  */
-//# sourceMappingURL=jest.d.ts.map

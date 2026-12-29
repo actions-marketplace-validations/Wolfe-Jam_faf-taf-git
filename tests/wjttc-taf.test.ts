@@ -1,5 +1,5 @@
 /**
- * 🏎️ WJTTC Test Suite: faf-taf-git
+ * 🏎️ WJTTC Test Suite: taf-git
  *
  * CAR = Claim, Audit, Receipt
  * This tests the RECEIPT (R) - the .taf file generator
@@ -326,6 +326,22 @@ describe('🔧 TIER 2: ENGINE - Receipt Completeness', () => {
       // Should have grown (more entries)
       expect(content2.length).toBeGreaterThan(content1.length);
     });
+
+    test('a missing .taf is started, not an error (3.0.1)', () => {
+      const { ensureTaf } = require('../dist/taf-core');
+      const tafPath = path.join(tempDir, '.taf');
+      expect(ensureTaf(tafPath, 'demo')).toBe(true);
+      expect(updateTafFile(tafPath, { total: 1, passed: 1, failed: 0, result: 'PASSED' })).toBe(true);
+      expect(fs.readFileSync(tafPath, 'utf8')).toContain('passed: 1');
+    });
+
+    test('trigger says where the run happened', () => {
+      const { runTrigger } = require('../dist/taf-core');
+      expect(runTrigger({ GITHUB_ACTIONS: 'true', CI: 'true' })).toBe('github-actions');
+      expect(runTrigger({ CI: 'true' })).toBe('ci');
+      expect(runTrigger({ CI: 'false' })).toBe('local');
+      expect(runTrigger({})).toBe('local');
+    });
   });
 });
 
@@ -429,7 +445,7 @@ describe('🏎️ CAR VALIDATION - Complete Receipt System', () => {
     console.log('A = WJTTC  (Audit)   - Score Verification');
     console.log('R = .taf   (Receipt) - Proof Over Time');
     console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-    console.log('✅ faf-taf-git is the Receipt Printer');
+    console.log('✅ taf-git is the Receipt Printer');
     console.log('✅ WJTTC Suite: PASSED');
     console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n');
 
